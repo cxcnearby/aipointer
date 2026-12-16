@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>讲解：打开命令提示符</title>
+  <link rel="stylesheet" href="overlay.css">
+</head>
+<body>
+  <main id="screen" data-scene="desktop" data-step="open-run">
+    <div class="desktop">
+      <div class="icons" aria-hidden="true">
+        <div class="icon">
+          <svg viewBox="0 0 32 32" width="40" height="40">
+            <rect x="3" y="4" width="26" height="17" rx="1.5" fill="#e7f3ff" stroke="#f8fbff" stroke-width="1.2"/>
+            <rect x="6" y="7" width="20" height="11" fill="#8ec5f2"/>
+            <rect x="12" y="22" width="8" height="3" fill="#f4f8fc"/>
+            <rect x="8" y="25" width="16" height="2.2" rx="1" fill="#f4f8fc"/>
+          </svg>
+          <span>此电脑</span>
+        </div>
+        <div class="icon">
+          <svg viewBox="0 0 32 32" width="40" height="40">
+            <path d="M8 12h16l-1.4 12.2a2 2 0 0 1-2 1.8H11.4a2 2 0 0 1-2-1.8L8 12z" fill="#d9dee7" stroke="#f7fbff"/>
+            <path d="M7 12h18" stroke="#f7fbff" stroke-width="1.4"/>
+            <path d="M13 12V9.5A3 3 0 0 1 16 6.5 3 3 0 0 1 19 9.5V12" fill="none" stroke="#f7fbff" stroke-width="1.4"/>
+          </svg>
+          <span>回收站</span>
+        </div>
+        <div class="icon">
+          <svg viewBox="0 0 32 32" width="40" height="40">
+            <path d="M5 11h8l2 2h12v12.5a1.5 1.5 0 0 1-1.5 1.5h-19A1.5 1.5 0 0 1 5 25.5V11z" fill="#f6c445"/>
+            <path d="M5 13h22v2H5z" fill="#e0aa22"/>
+          </svg>
+          <span>文档</span>
+        </div>
+      </div>
+
+      <div id="chord-win-r" class="chord" data-anchor="chord-win-r">
+        <button id="key-win" class="keycap" type="button" data-act="chord" aria-label="Win 键">
+          <span class="logo" aria-hidden="true"></span>
+          Win
+        </button>
+        <span class="plus" aria-hidden="true">+</span>
+        <button id="key-r" class="keycap" type="button" data-act="chord" aria-label="R 键">R</button>
+      </div>
+
+      <section id="run-window" class="window run" hidden>
+        <header class="titlebar">
+          <span>运行</span>
+          <span class="window-buttons" aria-hidden="true">
+            <button type="button" data-act="wrong" tabindex="-1">—</button>
+            <button type="button" data-act="wrong" tabindex="-1">□</button>
+            <button type="button" data-act="wrong" tabindex="-1">✕</button>
+          </span>
+        </header>
+        <div class="run-body">
+          <p class="run-hint">请键入程序、文件夹、文档或 Internet 资源的名称，Windows 将为你打开它。</p>
+          <label class="run-row" for="run-input">
+            <span>打开(O):</span>
+            <input id="run-input" data-anchor="run-input" autocomplete="off" spellcheck="false" maxlength="16" aria-label="运行输入框">
+          </label>
+          <div class="run-actions">
+            <button id="run-ok" type="button" data-anchor="run-ok" data-act="confirm">确定</button>
+            <button type="button" data-act="wrong">取消</button>
+            <button type="button" data-act="wrong">浏览(B)...</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="cmd-window" class="window cmd" hidden>
+        <header class="titlebar cmd-title">
+          <span>命令提示符</span>
+          <span class="window-buttons" aria-hidden="true">
+            <button type="button" data-act="wrong" tabindex="-1">—</button>
+            <button type="button" data-act="wrong" tabindex="-1">□</button>
+            <button type="button" data-act="wrong" tabindex="-1">✕</button>
+          </span>
+        </header>
+        <div class="cmd-body">
+          <div id="cmd-live">
+            <div id="cmd-line" class="cmd-line" data-anchor="cmd-line">
+              <span class="prompt">C:\Users\Alex&gt;</span>
+              <input id="cmd-input" autocomplete="off" spellcheck="false" maxlength="16" aria-label="命令输入行">
+              <span id="cmd-caret" class="caret-slot" data-anchor="cmd-caret"></span>
+            </div>
+          </div>
+          <div id="cmd-frozen" hidden>
+            <div class="cmd-line">
+              <span class="prompt">C:\Users\Alex&gt;</span><span id="cmd-typed"></span>
+            </div>
+            <pre id="cmd-output" data-anchor="cmd-output"></pre>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="taskbar">
+      <button id="start" class="start" type="button" data-act="start" aria-label="开始">
+        <span class="logo" aria-hidden="true"></span>
+      </button>
+      <div class="search" aria-hidden="true">搜索</div>
+      <div class="tray">
+        <div>17:40</div>
+        <div>2026/12/16</div>
+      </div>
+    </footer>
+
+    <div id="overlay" class="overlay">
+      <svg id="arrow" aria-hidden="true">
+        <defs>
+          <marker id="arrow-head" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#e2a51a"></path>
+          </marker>
+        </defs>
+        <line id="arrow-line" marker-end="url(#arrow-head)"></line>
+      </svg>
+      <div id="ring" aria-hidden="true"><span id="ring-index">1</span></div>
+      <button id="key-enter" class="keycap enter" type="button" data-act="confirm" hidden>Enter</button>
+      <div id="bubble" role="note" aria-live="polite" hidden>
+        <p id="step-kicker" class="kicker"></p>
+        <p class="why-label">为什么</p>
+        <p id="step-purpose" class="purpose"></p>
+        <p class="ask-row"><span id="step-ask"></span> <span id="step-indicate" class="indicate"></span></p>
+        <p id="step-show-row" class="show-row" hidden>要输入 <code id="step-show"></code></p>
+        <p id="step-warn" class="warn"></p>
+      </div>
+      <button id="replay" type="button">重新演示</button>
+    </div>
+  </main>
+  <noscript>
+    <p class="noscript">需要启用 JavaScript，才能跟着画面上的指引操作。</p>
+  </noscript>
+  <script src="guide.js"></script>
+</body>
+</html>
