@@ -1,0 +1,4 @@
+# 本机指令覆盖。dsh-agent-instructions 在 AGENTS.md / CLAUDE.md 之后加载它们。
+# 上游 .gitignore 列出 CLAUDE.local.md；本仓库同时排除默认的另一候选 AGENTS.local.md。
+AGENTS.local.md
+CLAUDE.local.md
