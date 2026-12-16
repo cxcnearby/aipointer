@@ -1,0 +1,96 @@
+{
+  "id": "open-cmd",
+  "title": "打开命令提示符，查看当前文件夹",
+  "command": "dir",
+  "output": [
+    " 驱动器 C 中的卷没有标签。",
+    " 卷的序列号是 4C2A-9F17",
+    "",
+    " C:\\Users\\Alex 的目录",
+    "",
+    "2026/12/16  17:40    <DIR>          .",
+    "2026/12/16  17:40    <DIR>          ..",
+    "2026/12/16  17:40    <DIR>          Desktop",
+    "2026/12/16  17:40    <DIR>          Documents",
+    "2026/12/16  17:40             2,048 笔记.txt",
+    "               1 个文件          2,048 字节",
+    "               4 个目录 48,221,302,784 可用字节"
+  ],
+  "steps": [
+    {
+      "id": "open-run",
+      "scene": "desktop",
+      "anchor": "chord-win-r",
+      "purpose": "「运行」可以按名字打开程序，不用在开始菜单里翻命令提示符。",
+      "indicate": "按下 Win + R",
+      "ask": "请你来",
+      "handoff": {
+        "type": "chord",
+        "keys": ["key-win", "key-r"]
+      }
+    },
+    {
+      "id": "type-cmd",
+      "scene": "run",
+      "anchor": "run-input",
+      "purpose": "CMD 是命令提示符的程序名。现在只是把名字填进运行框，窗口还不会打开。",
+      "indicate": "在输入框键入 CMD",
+      "show": "CMD",
+      "ask": "请你来",
+      "handoff": {
+        "type": "type",
+        "target": "run-input",
+        "value": "cmd"
+      }
+    },
+    {
+      "id": "enter-open",
+      "scene": "run",
+      "anchor": "run-ok",
+      "purpose": "按 Enter 才会打开。字停在输入框里，命令提示符还没有出现。",
+      "indicate": "按 Enter，或点击「确定」",
+      "ask": "请你来",
+      "handoff": {
+        "type": "confirm",
+        "key": "Enter",
+        "click": ["run-ok", "key-enter"],
+        "expect": { "target": "run-input", "value": "cmd" }
+      }
+    },
+    {
+      "id": "type-dir",
+      "scene": "cmd",
+      "anchor": "cmd-line",
+      "purpose": "命令提示符已经打开。dir 会列出当前文件夹里的文件和子文件夹，用来确认你现在在哪个位置。",
+      "indicate": "在光标处键入 dir",
+      "show": "dir",
+      "ask": "请你来",
+      "handoff": {
+        "type": "type",
+        "target": "cmd-input",
+        "value": "dir"
+      }
+    },
+    {
+      "id": "enter-dir",
+      "scene": "cmd",
+      "anchor": "cmd-line",
+      "purpose": "命令写在光标后面还没有执行。这一下 Enter 由你来按。",
+      "indicate": "按 Enter",
+      "ask": "请你来",
+      "handoff": {
+        "type": "confirm",
+        "key": "Enter",
+        "click": ["key-enter"],
+        "expect": { "target": "cmd-input", "value": "dir" }
+      }
+    }
+  ],
+  "result": {
+    "scene": "cmd-result",
+    "anchor": "cmd-output",
+    "purpose": "dir 已执行。下面是当前文件夹里的内容：Desktop、Documents 和笔记.txt。",
+    "indicate": "看命令下面的列表",
+    "ask": "请你看"
+  }
+}
