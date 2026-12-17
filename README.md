@@ -1,7 +1,5 @@
 # aipointer
 
-aipointer 用 DeepSeek Harness 的文档标准与 Agent 交互模型组织本仓库的文档和 Agent 控制。
+aipointer 是屏幕向导。标注说明这一步的目的，并指出要用哪个控件。点击、Enter 和命令由使用者自己完成。
 
-Agent 在会话开始时读取根目录 [AGENTS.md](AGENTS.md)。控制文件的位置在 [docs/architecture.md](docs/architecture.md)，交互入口在 [docs/interaction.md](docs/interaction.md)，修改步骤在 [docs/development.md](docs/development.md)。官方来源集中在 [docs/sources.md](docs/sources.md)。
-
-本仓库填写项目名、常驻指令、skill 与 Agent Note。Harness 的运行时代码留在 [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)。
+常驻规则在 [AGENTS.md](AGENTS.md)。控制文件的位置在 [docs/architecture.md](docs/architecture.md)，向导和使用者的分工在 [docs/interaction.md](docs/interaction.md)。
